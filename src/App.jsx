@@ -6,38 +6,32 @@ import HomePage from "./pages/HomePage";
 import PageNotFound from "./pages/PageNotFound";
 import Navbar from "./components/Navbar";
 import DashBoardLayout from "./pages/DashBoardLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
 
 const App = () => {
   return (
     <div className="">
-      
       <Router>
-        <Navbar/>
+        <Navbar />
         <Routes>
-          <Route index path="/" element={<HomePage/>}/>
-          <Route path='/login' element={<Login />} />
-          <Route path='/register' element={<Register/>} />
-          <Route path="*" element={<PageNotFound/>}/>
-          <Route  path='/dashboard' element={<DashBoardLayout/>}> 
-            <Route path="profile" element={<p>my Profile</p>}/>
-            <Route path="setting" element={<p>my Setting</p>}/>
+          <Route element={<PublicRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Route>
+          <Route index path="/" element={<HomePage />} />
+          <Route path="*" element={<PageNotFound />} />
 
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<DashBoardLayout />}>
+              <Route path="profile" element={<p>my Profile</p>} />
+              <Route path="setting" element={<p>my Setting</p>} />
+            </Route>
           </Route>
         </Routes>
       </Router>
-     
     </div>
   );
 };
 
 export default App;
-
-const Layout = () => {
-
-
- return (
-    <>
-      
-    </>
-  );
-};
