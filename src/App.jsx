@@ -8,6 +8,8 @@ import Navbar from "./components/Navbar";
 import DashBoardLayout from "./pages/DashBoardLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
+import DashBoardHome from "./pages/DashBoardHome";
+import Profile from "./pages/Profile";
 
 const App = () => {
   return (
@@ -24,7 +26,10 @@ const App = () => {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashBoardLayout />}>
-              <Route path="profile" element={<p>my Profile</p>} />
+              <Route index element={<DashBoardHome />} />
+             
+
+              <Route path="profile" element={<Profile/>} />
               <Route path="setting" element={<p>my Setting</p>} />
             </Route>
           </Route>

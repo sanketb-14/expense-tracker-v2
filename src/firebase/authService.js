@@ -1,3 +1,4 @@
+import { updateProfile } from "firebase/auth";
 import {
   createUserWithEmailAndPassword,
   auth,
@@ -7,7 +8,7 @@ import {
 } from "./firebase";
 
 export async function signup(formData) {
-    const {email , password} = formData
+  const { email, password } = formData;
   if (!email || !email) {
     throw new Error("Email and password are required.");
   }
@@ -20,11 +21,15 @@ export async function signup(formData) {
 }
 
 export async function login(formData) {
-  const {email , password} = formData
+  const { email, password } = formData;
   if (!email || !password) {
     throw new Error("Email and password are required.");
   }
-  const userCredential = await signInWithEmailAndPassword(auth, email, password);
+  const userCredential = await signInWithEmailAndPassword(
+    auth,
+    email,
+    password
+  );
   return userCredential.user;
 }
 
@@ -40,5 +45,26 @@ export async function logout() {
 }
 
 export function getCurrentUser() {
+  return auth.currentUser;
+}
+
+export async function updateUserProfile({ displayName, photoURL }) {
+ 
+  
+  const user = auth.currentUser;
+  console.log(auth);
+  
+
+
+  if (!user) {
+    throw new Error("No authenticated user to update.");
+  }
+
+  const updateData = {};
+  if (displayName !== undefined) updateData.displayName = displayName;
+  if (photoURL !== undefined) updateData.photoURL = photoURL || "https://static.vecteezy.com/system/resources/thumbnails/009/292/244/small_2x/default-avatar-icon-of-social-media-user-vector.jpg";
+
+  await updateProfile(user, updateData);
+  await user.reload();
   return auth.currentUser;
 }

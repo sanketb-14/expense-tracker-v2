@@ -88,8 +88,8 @@ const Navbar = () => {
 
       {/* Mobile Dropdown Menu */}
       {isMobileMenuOpen && (
-        <div className="absolute top-16 right-4 left-4 lg:hidden z-50">
-          <ul className="menu bg-base-100 rounded-box shadow-2xl p-2 gap-1">
+        <div className="absolute top-16 right-4  lg:hidden z-50">
+          <ul className="menu bg-base-100 rounded-box shadow-2xl p-2 gap-2">
             {navLinks.map(({ to, label, icon: Icon }) => (
               <li key={to}>
                 <NavLink
