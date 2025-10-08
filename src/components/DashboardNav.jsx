@@ -1,11 +1,14 @@
 import { NavLink } from "react-router-dom";
 import { User, Settings, ChevronRight, ChevronDown } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 const DashboardNav = () => {
   const navItems = [
     { to: "", label: "Profile", icon: User },
     { to: "profile", label: "Update Profile", icon: Settings },
   ];
+
+  const {currentUser} = useAuth()
 
   return (
     <>
@@ -105,13 +108,13 @@ const DashboardNav = () => {
           <div className="flex items-center gap-3 px-4 py-3 bg-base-300 rounded-lg">
             <div className="avatar placeholder">
               <div className="bg-primary text-primary-content rounded-full w-10">
-                <span className="text-sm">JD</span>
+                <img src={currentUser.photoURL} alt="" />
               </div>
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate">John Doe</p>
+              
               <p className="text-xs text-base-content/60 truncate">
-                john@example.com
+             {currentUser.email}
               </p>
             </div>
           </div>

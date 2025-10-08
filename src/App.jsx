@@ -10,6 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
 import DashBoardHome from "./pages/DashBoardHome";
 import Profile from "./pages/Profile";
+import ForgetPassword from "./pages/ForgetPassword";
 
 const App = () => {
   return (
@@ -22,7 +23,9 @@ const App = () => {
             <Route path="/register" element={<Register />} />
           </Route>
           <Route index path="/" element={<HomePage />} />
+            <Route path="/forgot-password" element={<ForgetPassword />} />
           <Route path="*" element={<PageNotFound />} />
+
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashBoardLayout />}>

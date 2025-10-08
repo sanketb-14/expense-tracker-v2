@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { UserCircle, Mail, Calendar, Shield, ArrowRight, Edit, CheckCircle, AlertCircle } from "lucide-react";
+import { UserCircle, Mail, Calendar, Shield, ArrowRight, Edit, CheckCircle, AlertCircle, X } from "lucide-react";
 
 const DashBoardHome = () => {
   const { currentUser } = useAuth();
@@ -68,14 +68,17 @@ const DashBoardHome = () => {
                           <CheckCircle className="w-3 h-3" />
                           Profile Complete
                         </div>
-                        {currentUser.emailVerified && (
+                        {currentUser.emailVerified ? (
                           <div className="badge badge-info gap-2">
                             <Shield className="w-3 h-3" />
                             Verified
                           </div>
-                        )}
+                        ) : !currentUser.emailVerified && <p  className="badge badge-warning">Email is not verified  <X className="w-3 h-3" /></p>}
                       </div>
+                      
                     </div>
+                    
+                 
                     
                     <Link to="profile" className="btn btn-primary btn-sm mt-4 gap-2">
                       <Edit className="w-4 h-4" />
@@ -170,7 +173,7 @@ const DashBoardHome = () => {
           <div className="stats shadow">
             <div className="stat">
               <div className="stat-title">Email Status</div>
-              <div className="stat-value text-2xl">
+              <div className={`stat-value text-2xl ${currentUser.emailVerified ? "text-green-400" : " text-warning"}`}>
                 {currentUser.emailVerified ? '✓' : '○'}
               </div>
               <div className="stat-desc">

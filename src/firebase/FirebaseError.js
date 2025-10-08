@@ -2,8 +2,8 @@
   switch (code) {
     case "auth/user-not-found":
       return "No account found with this email. Please register first.";
-    case "auth/wrong-password":
-      return "Incorrect password. Try again or reset your password.";
+    case "auth/invalid-credential":
+      return "Incorrect credentials. Try again .";
     case "auth/invalid-email":
       return "Please enter a valid email address.";
     case "auth/too-many-requests":

@@ -35,9 +35,11 @@ const Login = () => {
     try {
       const user = await login(formData);
 
-      console.log("Logged in:", user.uid);
+      console.log("Logged in:", user);
       navigate(from, { replace: true });
     } catch (err) {
+      console.log(err);
+      
       const errorObj =
         mapFirebaseError?.(err.code, err.message) ??
         err.message ??

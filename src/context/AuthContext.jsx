@@ -21,15 +21,15 @@ export function AuthProvider({ children }) {
 
   async function login(formData) {
     setError(null);
-     setAuthActionLoading(true);
+    setAuthActionLoading(true);
     try {
       const user = await authService.login(formData);
       return user;
     } catch (err) {
       setError(err);
-    }
-    finally{
-        setAuthActionLoading(false)
+      throw err;
+    } finally {
+      setAuthActionLoading(false);
     }
   }
   async function signup(formData) {
@@ -40,9 +40,11 @@ export function AuthProvider({ children }) {
       return user;
     } catch (err) {
       setError(err);
+       console.log(err);
       throw err;
-    }
-     finally {
+     
+      
+    } finally {
       setAuthActionLoading(false);
     }
   }

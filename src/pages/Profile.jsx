@@ -1,9 +1,20 @@
 import { useState, useEffect } from "react";
-import { updateUserProfile } from "../firebase/authService";
+import {
+  updateUserProfile,
+  sendVerificationEmail,
+} from "../firebase/authService";
 import { useAuth } from "../context/AuthContext";
 import { auth } from "../firebase/firebase";
 import { useNavigate } from "react-router-dom";
-import { User, Image, Save, ArrowLeft, CheckCircle, Camera } from "lucide-react";
+import {
+  User,
+  Image,
+  Save,
+  ArrowLeft,
+  CheckCircle,
+  Camera,
+  AlertCircle ,Mail
+} from "lucide-react";
 
 export default function Profile() {
   const { currentUser, refreshUser } = useAuth() || {};
@@ -15,6 +26,9 @@ export default function Profile() {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+  const [emailError, setEmailError] = useState(null);
 
   const navigate = useNavigate();
 
@@ -71,8 +85,32 @@ export default function Profile() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   }
 
-  const displayInitial = formData.displayName?.charAt(0).toUpperCase() || currentUser?.email?.charAt(0).toUpperCase() || "U";
+   async function handleSendVerificationEmail() {
+    setEmailError(null);
+    setEmailSent(false);
 
+    try {
+      setIsSendingEmail(true);
+      await sendVerificationEmail(currentUser);
+      setEmailSent(true);
+    } catch (err) {
+      console.error("Email verification error:", err);
+      if (err.code === "auth/too-many-requests") {
+        setEmailError("Too many requests. Please wait a few minutes before trying again.");
+      } else {
+        setEmailError(err.message || "Failed to send verification email.");
+      }
+    } finally {
+      setIsSendingEmail(false);
+    }
+  }
+
+  const displayInitial =
+    formData.displayName?.charAt(0).toUpperCase() ||
+    currentUser?.email?.charAt(0).toUpperCase() ||
+    "U";
+
+ 
   return (
     <div className="flex-1 p-4 lg:p-8 bg-base-100">
       <div className="max-w-3xl mx-auto">
@@ -110,7 +148,8 @@ export default function Profile() {
                     />
                   ) : (
                     <div className="flex items-center justify-center bg-primary text-primary-content text-4xl font-bold">
-                      {displayInitial}
+                      {
+                      displayInitial}
                     </div>
                   )}
                 </div>
@@ -167,6 +206,57 @@ export default function Profile() {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Email Verification Section */}
+                {!currentUser?.emailVerified && (
+                  <div className="alert alert-warning">
+                    <AlertCircle className="w-5 h-5" />
+                    <div className="flex-1">
+                      <h4 className="font-semibold mb-1">Email Not Verified</h4>
+                      <p className="text-sm mb-3">
+                        Please verify your email address to access all features.
+                      </p>
+                      {emailSent && (
+                        <div className="alert alert-success mb-2">
+                          <CheckCircle className="w-4 h-4" />
+                          <span className="text-sm">
+                            Verification email sent! Check your inbox.
+                          </span>
+                        </div>
+                      )}
+                      {emailError && (
+                        <div className="alert alert-error mb-2">
+                          <span className="text-sm">{emailError}</span>
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleSendVerificationEmail}
+                        className={`btn btn-sm btn-warning gap-2 ${
+                          isSendingEmail ? "loading" : ""
+                        }`}
+                        disabled={isSendingEmail || emailSent}
+                      >
+                        {isSendingEmail ? (
+                          <>
+                            <span className="loading loading-spinner loading-xs"></span>
+                            Sending...
+                          </>
+                        ) : emailSent ? (
+                          <>
+                            <CheckCircle className="w-4 h-4" />
+                            Email Sent
+                          </>
+                        ) : (
+                          <>
+                            <Mail className="w-4 h-4" />
+                            Send Verification Email
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Display Name */}
                 <div className="form-control">
                   <label className="label">
@@ -218,7 +308,7 @@ export default function Profile() {
                   </label>
                 </div>
 
-             
+                {/* Info Box */}
                 <div className="alert alert-info">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -278,7 +368,33 @@ export default function Profile() {
           </div>
         </div>
 
-      
+        {/* Additional Info */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="card bg-base-200 shadow">
+            <div className="card-body p-4">
+              <h4 className="font-semibold text-sm mb-1">🔒 Privacy</h4>
+              <p className="text-xs text-base-content/60">
+                Your information is stored securely
+              </p>
+            </div>
+          </div>
+          <div className="card bg-base-200 shadow">
+            <div className="card-body p-4">
+              <h4 className="font-semibold text-sm mb-1">✏️ Editable</h4>
+              <p className="text-xs text-base-content/60">
+                You can update your profile anytime
+              </p>
+            </div>
+          </div>
+          <div className="card bg-base-200 shadow">
+            <div className="card-body p-4">
+              <h4 className="font-semibold text-sm mb-1">👁️ Visible</h4>
+              <p className="text-xs text-base-content/60">
+                Your profile is visible to other users
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

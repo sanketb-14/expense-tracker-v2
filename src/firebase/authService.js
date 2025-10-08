@@ -1,4 +1,4 @@
-import { updateProfile } from "firebase/auth";
+import { updateProfile , sendEmailVerification, getAuth } from "firebase/auth";
 import {
   createUserWithEmailAndPassword,
   auth,
@@ -30,14 +30,25 @@ export async function login(formData) {
     email,
     password
   );
+
+
+  
   return userCredential.user;
 }
 
 export async function sendResetPasswordEmail(email) {
-  if (!email) {
+ try {
+   if (!email) {
     throw new Error("Email is required.");
   }
   await sendPasswordResetEmail(auth, email);
+  
+ } catch (error) {
+  console.log(error);
+  
+  throw error
+  
+ }
 }
 
 export async function logout() {
@@ -67,4 +78,28 @@ export async function updateUserProfile({ displayName, photoURL }) {
   await updateProfile(user, updateData);
   await user.reload();
   return auth.currentUser;
+}
+
+
+export async function sendVerificationEmail(){
+  const user = auth.currentUser
+    if (!user) throw new Error("No authenticated user to send verification to.");
+
+    return await sendEmailVerification(user);
+
+ 
+}
+
+export async function forgetPassword(email){
+  const auth = getAuth()
+  if(!auth){
+    throw new Error("User not found pls register")
+  }
+  sendPasswordResetEmail(auth ,email)
+
+
+
+
+
+
 }

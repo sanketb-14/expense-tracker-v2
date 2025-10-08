@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 export default function PublicRoute({ redirectTo = "/dashboard" }) {
   const { currentUser, isLoading } = useAuth();
   const location = useLocation();
-  console.log(location, "location");
+  
 
   if (isLoading) {
     
