@@ -169,20 +169,20 @@ const Login = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className={`btn btn-primary w-full text-lg ${
-                  isLoading ? "loading" : ""
-                }`}
+                className="btn btn-primary text-lg w-full" 
+                  
                 disabled={isLoading}
                 aria-busy={isLoading}
               >
-                {isLoading ? (
-                  <span className="loading loading-spinner"></span>
-                ) : (
-                  <>
+                {isLoading ? <span className="btn loading  loading-spinner text-primary" >
+                  
+
+                </span> :<>
                     <LogIn className="w-5 h-5" />
                     Sign In
-                  </>
-                )}
+                  </>}
+                  
+             
               </button>
 
               {/* Divider */}
@@ -200,10 +200,7 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Footer Text */}
-        <p className="text-center text-sm text-base-content/60 mt-6">
-          Protected by industry-standard security measures
-        </p>
+    
       </div>
     </div>
   );

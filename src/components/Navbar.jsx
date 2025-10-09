@@ -34,14 +34,14 @@ const Navbar = () => {
   return (
     <nav className="navbar bg-base-100 shadow-lg px-4 lg:px-8">
       <div className="flex-1">
-        <a className="btn btn-ghost normal-case text-xl lg:text-2xl font-bold">
+        <NavLink to='/' className="btn btn-ghost normal-case text-xl lg:text-2xl font-bold">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
             <span className="text-primary-content font-bold">E</span>
           </div>
           <span className="ml-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent hidden sm:block md:block">
             Expense-Tracker
           </span>
-        </a>
+        </NavLink>
       </div>
 
       {/* Desktop Menu */}

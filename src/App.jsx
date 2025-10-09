@@ -33,7 +33,7 @@ const App = () => {
              
 
               <Route path="profile" element={<Profile/>} />
-              <Route path="setting" element={<p>my Setting</p>} />
+              
             </Route>
           </Route>
         </Routes>

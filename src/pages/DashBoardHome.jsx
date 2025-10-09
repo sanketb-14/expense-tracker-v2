@@ -64,16 +64,16 @@ const DashBoardHome = () => {
                         <span className="text-sm">Member since {joinDate}</span>
                       </div>
                       <div className="flex items-center justify-center sm:justify-start gap-2">
-                        <div className="badge badge-success gap-2">
-                          <CheckCircle className="w-3 h-3" />
+                        <div className="badge badge-success gap-1 text-xs sm:gap-2">
+                          <CheckCircle className="w-3 h-3 hidden sm:block" />
                           Profile Complete
                         </div>
                         {currentUser.emailVerified ? (
-                          <div className="badge badge-info gap-2">
-                            <Shield className="w-3 h-3" />
+                          <div className="badge badge-info gap-1 am:gap-2">
+                            <Shield className="w-3 h-3 hidden sm:block" />
                             Verified
                           </div>
-                        ) : !currentUser.emailVerified && <p  className="badge badge-warning">Email is not verified  <X className="w-3 h-3" /></p>}
+                        ) : !currentUser.emailVerified && <p  className="badge badge-warning text-xs sm:text-sm ">Email is not verified  <X className="w-3 h-3 hidden sm:block" /></p>}
                       </div>
                       
                     </div>
@@ -99,17 +99,7 @@ const DashBoardHome = () => {
                 </div>
               </div>
 
-              <div className="card bg-base-200 shadow-lg">
-                <div className="card-body">
-                  <h3 className="card-title text-lg">Quick Actions</h3>
-                  <div className="space-y-2 mt-2">
-                    <Link to="setting" className="btn btn-sm btn-outline w-full justify-start gap-2">
-                      <Shield className="w-4 h-4" />
-                      Settings
-                    </Link>
-                  </div>
-                </div>
-              </div>
+         
             </div>
           </div>
         ) : (

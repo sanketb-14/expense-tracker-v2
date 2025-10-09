@@ -13,7 +13,8 @@ import {
   ArrowLeft,
   CheckCircle,
   Camera,
-  AlertCircle ,Mail
+  AlertCircle,
+  Mail,
 } from "lucide-react";
 
 export default function Profile() {
@@ -85,7 +86,7 @@ export default function Profile() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   }
 
-   async function handleSendVerificationEmail() {
+  async function handleSendVerificationEmail() {
     setEmailError(null);
     setEmailSent(false);
 
@@ -96,7 +97,9 @@ export default function Profile() {
     } catch (err) {
       console.error("Email verification error:", err);
       if (err.code === "auth/too-many-requests") {
-        setEmailError("Too many requests. Please wait a few minutes before trying again.");
+        setEmailError(
+          "Too many requests. Please wait a few minutes before trying again."
+        );
       } else {
         setEmailError(err.message || "Failed to send verification email.");
       }
@@ -110,7 +113,6 @@ export default function Profile() {
     currentUser?.email?.charAt(0).toUpperCase() ||
     "U";
 
- 
   return (
     <div className="flex-1 p-4 lg:p-8 bg-base-100">
       <div className="max-w-3xl mx-auto">
@@ -136,7 +138,7 @@ export default function Profile() {
           <div className="card bg-gradient-to-br from-primary/10 to-secondary/10 shadow-xl">
             <div className="card-body items-center text-center">
               <h3 className="card-title text-lg mb-4">Profile Preview</h3>
-              
+
               {/* Avatar Preview */}
               <div className="avatar mb-4">
                 <div className="w-32 h-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
@@ -148,8 +150,7 @@ export default function Profile() {
                     />
                   ) : (
                     <div className="flex items-center justify-center bg-primary text-primary-content text-4xl font-bold">
-                      {
-                      displayInitial}
+                      {displayInitial}
                     </div>
                   )}
                 </div>
@@ -208,7 +209,7 @@ export default function Profile() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Email Verification Section */}
                 {!currentUser?.emailVerified && (
-                  <div className="alert alert-warning">
+                  <div className="alert   alert-warning">
                     <AlertCircle className="w-5 h-5" />
                     <div className="flex-1">
                       <h4 className="font-semibold mb-1">Email Not Verified</h4>
@@ -231,14 +232,14 @@ export default function Profile() {
                       <button
                         type="button"
                         onClick={handleSendVerificationEmail}
-                        className={`btn btn-sm btn-warning gap-2 ${
-                          isSendingEmail ? "loading" : ""
+                        className={`btn btn-sm btn-accent gap-2 ${
+                          isSendingEmail ? "loading " : ""
                         }`}
                         disabled={isSendingEmail || emailSent}
                       >
                         {isSendingEmail ? (
                           <>
-                            <span className="loading loading-spinner loading-xs"></span>
+                            <span className=" loading-spinner loading-xs"></span>
                             Sending...
                           </>
                         ) : emailSent ? (
@@ -324,7 +325,9 @@ export default function Profile() {
                     />
                   </svg>
                   <div className="text-sm">
-                    <p className="font-semibold mb-1">Tips for a great profile:</p>
+                    <p className="font-semibold mb-1">
+                      Tips for a great profile:
+                    </p>
                     <ul className="list-disc list-inside space-y-1 text-xs">
                       <li>Use a clear, recent photo</li>
                       <li>Choose a name that represents you</li>
@@ -335,18 +338,16 @@ export default function Profile() {
 
                 {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 pt-4">
+                
+
                   <button
                     type="submit"
-                    className={`btn btn-primary flex-1 gap-2 ${
-                      isSaving ? "loading" : ""
-                    }`}
+                    className="btn btn-primary flex-1 gap-2"
                     disabled={isSaving}
+                    
                   >
                     {isSaving ? (
-                      <>
-                        <span className="loading loading-spinner loading-sm"></span>
-                        Saving Changes...
-                      </>
+                      <span className="btn loading  loading-spinner text-primary"></span>
                     ) : (
                       <>
                         <Save className="w-5 h-5" />

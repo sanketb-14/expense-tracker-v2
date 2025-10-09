@@ -8,7 +8,7 @@ const Register = () => {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -41,7 +41,7 @@ const Register = () => {
       setIsLoading(true);
       const newFormData = {
         email,
-        password
+        password,
       };
       const user = await signup(newFormData);
       console.log("Signed up:", user.uid);
@@ -73,7 +73,9 @@ const Register = () => {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-2xl mb-4 shadow-lg">
             <UserPlus className="w-8 h-8 text-primary-content" />
           </div>
-          <h1 className="text-4xl font-bold text-base-content mb-2">Create Account</h1>
+          <h1 className="text-4xl font-bold text-base-content mb-2">
+            Create Account
+          </h1>
           <p className="text-base-content/60">Join us today and get started</p>
         </div>
 
@@ -84,8 +86,18 @@ const Register = () => {
               {/* Error Alert */}
               {error && (
                 <div className="alert alert-error mb-4" role="alert">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="stroke-current shrink-0 h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
                   </svg>
                   <span className="text-sm">{error}</span>
                 </div>
@@ -140,7 +152,11 @@ const Register = () => {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute inset-y-0 right-0 flex items-center pr-3 text-base-content/40 hover:text-base-content"
                   >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    {showPassword ? (
+                      <EyeOff className="w-5 h-5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -148,7 +164,9 @@ const Register = () => {
               {/* Confirm Password Input */}
               <div className="form-control mb-6">
                 <label className="label">
-                  <span className="label-text font-medium">Confirm Password</span>
+                  <span className="label-text font-medium">
+                    Confirm Password
+                  </span>
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -170,20 +188,25 @@ const Register = () => {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute inset-y-0 right-0 flex items-center pr-3 text-base-content/40 hover:text-base-content"
                   >
-                    {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    {showConfirmPassword ? (
+                      <EyeOff className="w-5 h-5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
                   </button>
                 </div>
               </div>
 
               {/* Submit Button */}
+
               <button
-                disabled={isLoading}
                 type="submit"
-                className={`btn btn-primary w-full text-lg ${isLoading ? "loading" : ""}`}
+                className="btn btn-primary text-lg w-full"
+                disabled={isLoading}
                 aria-busy={isLoading}
               >
                 {isLoading ? (
-                  <span className="loading loading-spinner"></span>
+                  <span className="btn loading  loading-spinner text-primary"></span>
                 ) : (
                   <>
                     <UserPlus className="w-5 h-5" />
@@ -193,10 +216,15 @@ const Register = () => {
               </button>
 
               {/* Divider */}
-              <div className="divider text-base-content/60">Already a member?</div>
+              <div className="divider text-base-content/60">
+                Already a member?
+              </div>
 
               {/* Login Link */}
-              <Link to="/login" className="btn btn-outline btn-secondary w-full">
+              <Link
+                to="/login"
+                className="btn btn-outline btn-secondary w-full"
+              >
                 Sign In Instead
               </Link>
             </form>
@@ -205,7 +233,8 @@ const Register = () => {
 
         {/* Footer Text */}
         <p className="text-center text-sm text-base-content/60 mt-6">
-          By creating an account, you agree to our Terms of Service and Privacy Policy
+          By creating an account, you agree to our Terms of Service and Privacy
+          Policy
         </p>
       </div>
     </div>
